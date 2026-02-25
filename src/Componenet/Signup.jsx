@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import Swal from 'sweetalert2';
-
 const supabaseUrl = 'https://hdubheficnczadkiggoa.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhkdWJoZWZpY25jemFka2lnZ29hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MzUxNjQsImV4cCI6MjA4MDAxMTE2NH0.0WvZeIdVpkU6YM2SofO1RIrvOks21PgwdJ_MsNp7Fuk';
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhkdWJoZWZpY25jemFka2lnZ29hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MzUxNjQsImV4cCI6MjA4MDAxMTE2NH0.0WvZeIdVpkU6YM2SofO1RIrvOks21PgwdJ_MsNp7Fuk'; 
+
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 const Signup = ({ onLoginSuccess }) => { 
   const [isLogin, setIsLogin] = useState(true);
@@ -99,6 +100,122 @@ const Signup = ({ onLoginSuccess }) => {
 
         .footer-text { text-align: center; margin-top: 25px; color: #64748b; font-size: 0.9rem; }
         .footer-text span { color: #4285f4; font-weight: 600; cursor: pointer; }
+        /* Mobile Responsiveness */
+@media (max-width: 768px) {
+  body, html { overflow-y: auto; } /* Mobile pe scroll allow karein */
+  
+  .main-wrapper { 
+    flex-direction: column; /* Sections ko ek ke uper ek rakhta hai */
+    height: auto; 
+    min-height: 100vh;
+  }
+
+  .brand-section { 
+    padding: 40px 20px; 
+    text-align: center; 
+    align-items: center; 
+    flex: none; 
+  }
+
+  .brand-content h1 { font-size: 2.2rem; }
+  .brand-content p { font-size: 1rem; margin-inline: auto; }
+
+  .form-section { 
+    padding: 20px; 
+    flex: none; 
+    width: 100%; 
+    box-sizing: border-box; 
+  }
+
+  .auth-card { 
+    padding: 30px 20px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+  }
+
+  .wave-container { display: none; } /* Mobile par design clean rakhne ke liye */
+}
+
+/* Extra Small Screens */
+@media (max-width: 480px) {
+  .brand-logo { width: 140px; }
+  .brand-content h1 { font-size: 1.8rem; }
+  .auth-card h2 { font-size: 1.4rem; }
+}/* Mobile & Tablet Responsiveness */
+@media (max-width: 850px) {
+  body, html { 
+    overflow-y: auto !important; /* Scroll allow karein taake content cut na ho */
+    height: auto; 
+  }
+
+  .main-wrapper { 
+    flex-direction: column; /* Row ko Column mein badal diya */
+    height: auto; 
+    min-height: 100vh;
+    overflow-y: auto;
+    padding-bottom: 40px;
+  }
+
+  .brand-section { 
+    flex: none; 
+    padding: 40px 20px 20px 20px; /* Padding adjust ki */
+    text-align: center; 
+    align-items: center; 
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .brand-logo { 
+    width: 140px; /* Logo thora chota kiya mobile ke liye */
+    margin-bottom: 15px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .brand-content h1 { 
+    font-size: 2rem; 
+    letter-spacing: 0;
+  }
+
+  .brand-content p { 
+    font-size: 1rem; 
+    margin: 10px auto;
+    max-width: 90%;
+  }
+
+  .form-section { 
+    flex: none; 
+    padding: 0 20px; 
+    width: 100%; 
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+  }
+
+  .auth-card { 
+    width: 100%;
+    max-width: 100%; /* Card ko puri width di */
+    padding: 30px 20px; 
+    margin-top: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+  }
+
+  .wave-container { 
+    display: none; /* Mobile par iski zaroorat nahi, space ghorta hai */
+  }
+
+  /* Role Toggle adjustments for mobile buttons */
+  .role-btn {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+/* Extra Small Screens (Chote Phones) */
+@media (max-width: 400px) {
+  .brand-content h1 { font-size: 1.6rem; }
+  .auth-card { padding: 20px 15px; }
+  .submit-btn { padding: 12px; }
+}
       `}</style>
 
       <div className="main-wrapper">

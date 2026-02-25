@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Signup from './Componenet/Signup';
 import User from './Componenet/User';
-import AdminDashboard from './Componenet/AdminDashboard'; // Naya component
+import AdminDashboard from './Componenet/AdminDashboard';
 
 function App() {
   const [page, setPage] = useState('signup');
@@ -9,7 +9,6 @@ function App() {
 
   const handleLoginSuccess = (email, role) => {
     setUserEmail(email);
-    // Role aur Email check logic
     if (role === 'Admin' && email.includes('32')) {
       setPage('admin-panel');
     } else {
@@ -17,9 +16,14 @@ function App() {
     }
   };
 
-  const handleLogout = () => {
-    setUserEmail('');
-    setPage('signup');
+  // Ye function handle karega page change ko
+  const navigateTo = (targetPage) => {
+    if (targetPage === 'login' || targetPage === 'signup') {
+        setUserEmail('');
+        setPage('signup');
+    } else {
+        setPage(targetPage);
+    }
   };
 
   const renderPage = () => {
@@ -27,9 +31,11 @@ function App() {
       case 'signup':
         return <Signup onLoginSuccess={handleLoginSuccess} />;
       case 'user-panel':
-        return <User logout={handleLogout} userEmail={userEmail} />;
+        // YAHAN FIX HAI: setPage bhejna hai logout ki jagah
+        return <User setPage={navigateTo} userEmail={userEmail} />;
       case 'admin-panel':
-        return <AdminDashboard logout={handleLogout} userEmail={userEmail} />;
+        // Admin ke liye bhi same logic
+        return <AdminDashboard setPage={navigateTo} userEmail={userEmail} />;
       default:
         return <Signup onLoginSuccess={handleLoginSuccess} />;
     }

@@ -6,9 +6,9 @@ import {
 } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 
-// Supabase Connection
 const supabaseUrl = 'https://hdubheficnczadkiggoa.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhkdWJoZWZpY25jemFka2lnZ29hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MzUxNjQsImV4cCI6MjA4MDAxMTE2NH0.0WvZeIdVpkU6YM2SofO1RIrvOks21PgwdJ_MsNp7Fuk'; 
+
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 import Lost from './Lost';
@@ -50,9 +50,17 @@ const User = ({ setPage, userEmail }) => {
     fetchUserData();
   }, [activeTab, fetchUserData]);
 
+  // FIXED LOGOUT FUNCTION
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    setPage('login'); 
+    try {
+      await supabase.auth.signOut();
+      localStorage.clear();
+      sessionStorage.clear();
+      setPage('login'); 
+    } catch (error) {
+      console.error("Logout error:", error);
+      setPage('login'); // Fallback redirect
+    }
   };
 
   const sidebarItems = [
@@ -133,16 +141,18 @@ const User = ({ setPage, userEmail }) => {
       );
     }
 
+    // DASHBOARD TAB (BANNER ON TOP)
     return (
       <div className="fade-in">
+        <div className="welcome-banner" style={{ marginBottom: '25px' }}>
+          <h2>Hello, {currentUserName}! 👋</h2>
+          <p>Everything is running smoothly. Check your status tab for updates.</p>
+        </div>
+        
         <div className="stats-row">
           <div className="s-card green-top"><p>Items</p><h3>{lostFound.length}</h3></div>
           <div className="s-card blue-top"><p>Complaints</p><h3>{complaints.length}</h3></div>
           <div className="s-card yellow-top"><p>Volunteer</p><h3>{volunteers.length}</h3></div>
-        </div>
-        <div className="welcome-banner">
-          <h2>Hello, {currentUserName}! 👋</h2>
-          <p>Everything is running smoothly. Check your status tab for updates.</p>
         </div>
       </div>
     );
@@ -163,7 +173,7 @@ const User = ({ setPage, userEmail }) => {
         .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 15px 25px; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
         .top-nav h1 { font-size: 1.2rem; color: #1e293b; margin: 0; }
         
-        .mobile-logout-btn { display: none; } /* Hide on desktop */
+        .mobile-logout-btn { display: none; }
 
         .table-card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
         .table-res { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
@@ -201,12 +211,13 @@ const User = ({ setPage, userEmail }) => {
           .sidebar-logout { display: none !important; }
           
           .mobile-logout-btn { display: flex; color: #ef4444; cursor: pointer; margin-right: 10px; }
-          .main-view { padding: 15px; padding-bottom: 90px; height: 100vh; }
+          .main-view { padding: 15px; padding-bottom: 90px; height: 100vh; overflow-y: auto; }
           .stats-row { grid-template-columns: 1fr; gap: 10px; }
           .top-nav { padding: 10px 15px; margin-bottom: 15px; }
           .top-nav h1 { font-size: 0.9rem; }
           .btn-group { flex-direction: column; }
           .act-btn { width: 100%; justify-content: center; }
+          .welcome-banner { padding: 20px; }
         }
         .fade-in { animation: fadeIn 0.4s ease-in; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -215,7 +226,7 @@ const User = ({ setPage, userEmail }) => {
       <div className="user-panel">
         <aside className="sidebar">
           <div className="logo-box">
-            <img src="public/download.png" className="logo-img" alt="Saylani" />
+            <img src="/download.png" className="logo-img" alt="Saylani" />
           </div>
           <nav className="nav-list">
             {sidebarItems.map(item => (
