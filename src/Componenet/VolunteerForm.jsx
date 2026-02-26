@@ -60,7 +60,7 @@ const VolunteerForm = ({ setPage, userEmail }) => {
       <div style={uiStyles.card}>
         <div style={uiStyles.logoSection}>
            <img 
-            src="public\download.png" 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-cXFuavrc6SQ1s7DJvs55FQ-BF0bqYSM-iw&s" 
             alt="Saylani Logo" 
             style={{width: '100px'}}
           />

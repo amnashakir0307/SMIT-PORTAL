@@ -73,7 +73,9 @@ const Signup = ({ onLoginSuccess }) => {
         .brand-logo { width: 180px; margin-bottom: 30px; }
         .brand-content h1 { font-size: 3rem; color: #333; margin: 0; font-weight: 700; letter-spacing: -1px; }
         .brand-content p { font-size: 1.1rem; color: #666; max-width: 380px; line-height: 1.5; margin-top: 10px; }
-        
+       .brand-section img{
+padding-buttom:0
+       } 
         .wave-container { position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; z-index: -1; pointer-events: none; }
         .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; background: linear-gradient(to top, rgba(76, 175, 80, 0.15), transparent); clip-path: ellipse(60% 40% at 30% 100%); }
 
@@ -126,7 +128,14 @@ const Signup = ({ onLoginSuccess }) => {
     width: 100%; 
     box-sizing: border-box; 
   }
-
+  .brand-section{
+  margin-bottom:0
+  background-color:blue
+  }
+  .brand-logo { 
+  width: 180px; 
+  margin-bottom: 10px; /* 30px se kam kar ke 10px kar den */
+}
   .auth-card { 
     padding: 30px 20px; 
     box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
@@ -202,7 +211,11 @@ const Signup = ({ onLoginSuccess }) => {
   .wave-container { 
     display: none; /* Mobile par iski zaroorat nahi, space ghorta hai */
   }
-
+.brand-logo { 
+  width: 180px; 
+  margin-bottom:0; /* 30px se kam kar ke 10px kar den */
+}
+  .brand
   /* Role Toggle adjustments for mobile buttons */
   .role-btn {
     font-size: 14px;
@@ -220,7 +233,6 @@ const Signup = ({ onLoginSuccess }) => {
 
       <div className="main-wrapper">
         <div className="brand-section">
-          <img src="public\download.png" alt="Saylani" className="brand-logo" />
           <div className="brand-content">
             <h1>Campus Portal</h1>
             <p>Manage reports, complaints & events in one place.</p>

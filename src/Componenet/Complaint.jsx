@@ -109,8 +109,20 @@ const Complaint = ({ setPage, userEmail }) => {
             onChange={(e) => setFormData({...formData, location: e.target.value})}
           >
             <option value="Main Campus">Main Campus</option>
-            <option value="Gulshan Campus">Gulshan Campus</option>
-            <option value="North Campus">North Campus</option>
+<option value="Gulshan Campus">Gulshan Campus</option>
+<option value="North Campus">North Campus</option>
+<option value="Nazimabad Campus">Nazimabad Campus</option>
+<option value="FB Area Campus">FB Area Campus</option>
+<option value="Defence Campus">Defence Campus</option>
+<option value="Clifton Campus">Clifton Campus</option>
+<option value="Malir Campus">Malir Campus</option>
+<option value="Korangi Campus">Korangi Campus</option>
+<option value="Bahria Town Campus">Bahria Town Campus</option>
+<option value="Surjani Campus">Surjani Campus</option>
+<option value="Orangi Campus">Orangi Campus</option>
+<option value="Saddar Campus">Saddar Campus</option>
+<option value="Liaquatabad Campus">Liaquatabad Campus</option>
+<option value="Airport Campus">Airport Campus</option>
           </select>
         </div>
 

@@ -226,7 +226,7 @@ const User = ({ setPage, userEmail }) => {
       <div className="user-panel">
         <aside className="sidebar">
           <div className="logo-box">
-            <img src="/download.png" className="logo-img" alt="Saylani" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-cXFuavrc6SQ1s7DJvs55FQ-BF0bqYSM-iw&s" className="logo-img" alt="Saylani" />
           </div>
           <nav className="nav-list">
             {sidebarItems.map(item => (
